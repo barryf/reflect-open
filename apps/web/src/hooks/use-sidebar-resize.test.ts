@@ -12,16 +12,15 @@ describe('effectiveSidebarWidths', () => {
     expect(effectiveSidebarWidths(1024, 480, 480)).toEqual({ workspace: 332, context: 332 })
   })
 
-  it('ignores the context rail below its CSS breakpoint', () => {
-    // At 1000px the context aside is hidden, so the workspace keeps its
-    // preference and the context width passes through for when it returns.
-    expect(effectiveSidebarWidths(1000, 480, 400)).toEqual({ workspace: 480, context: 400 })
+  it('counts the context rail at every width', () => {
+    // 900 - 360 editor reserve = a 540px budget for 880px of preferences.
+    expect(effectiveSidebarWidths(900, 480, 400)).toEqual({ workspace: 294, context: 245 })
   })
 
   it('never shrinks a rail below its range minimum', () => {
-    // A 500px window leaves a 140px budget; the rail floors at its 200px
-    // minimum and the editor gives way instead.
-    expect(effectiveSidebarWidths(500, 480, 480)).toEqual({ workspace: 200, context: 480 })
+    // A 500px window leaves a 140px budget; both rails floor at their range
+    // minimums and the editor gives way instead.
+    expect(effectiveSidebarWidths(500, 480, 480)).toEqual({ workspace: 200, context: 240 })
   })
 
   it('clamps out-of-range preferences before budgeting', () => {

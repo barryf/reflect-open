@@ -35,11 +35,6 @@ const DRAG_ACTIVATE_PX = 3
  */
 export const EDITOR_MIN_WIDTH_PX = 360
 
-/**
- * Tailwind's `lg` breakpoint. CSS hides the context aside below it.
- */
-const CONTEXT_BREAKPOINT_PX = 1024
-
 export type ResizableSidebarPanel = 'workspace' | 'context'
 
 /**
@@ -97,8 +92,8 @@ export interface EffectiveSidebarWidths {
  * preferred widths; this derives what the viewport can honor. It reserves
  * {@link EDITOR_MIN_WIDTH_PX} for the note pane and scales both rails down
  * proportionally when they do not fit. A rail never shrinks below its range
- * minimum: on a tiny window the editor gives way instead. The context rail
- * counts against the budget only at viewports where CSS shows it.
+ * minimum: on a tiny window the editor gives way instead. Both rails show and
+ * hide together, so the context rail always counts against the budget.
  */
 export function effectiveSidebarWidths(
   viewportWidth: number,
@@ -107,18 +102,15 @@ export function effectiveSidebarWidths(
 ): EffectiveSidebarWidths {
   const workspace = clampSidebarWidth(SIDEBAR_WIDTH_RANGE, preferredWorkspace)
   const context = clampSidebarWidth(CONTEXT_SIDEBAR_WIDTH_RANGE, preferredContext)
-  const contextVisible = viewportWidth >= CONTEXT_BREAKPOINT_PX
   const budget = Math.max(0, viewportWidth - EDITOR_MIN_WIDTH_PX)
-  const total = workspace + (contextVisible ? context : 0)
+  const total = workspace + context
   if (total <= budget) {
     return { workspace, context }
   }
   const scale = budget / total
   return {
     workspace: Math.max(SIDEBAR_WIDTH_RANGE.min, Math.floor(workspace * scale)),
-    context: contextVisible
-      ? Math.max(CONTEXT_SIDEBAR_WIDTH_RANGE.min, Math.floor(context * scale))
-      : context,
+    context: Math.max(CONTEXT_SIDEBAR_WIDTH_RANGE.min, Math.floor(context * scale)),
   }
 }
 

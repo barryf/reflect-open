@@ -43,6 +43,12 @@ export const WHATS_NEW: Readonly<Record<string, readonly WhatsNewItem[]>> = {
       body: 'Browse shortcuts by category or search by action or key combination.',
       platforms: ['darwin', 'windows', 'linux'],
     },
+    {
+      id: 'sidebar-auto-hide',
+      title: 'Sidebars hide in narrow windows',
+      body: 'Both sidebars now hide together when the window gets too narrow and come back when you widen it again.',
+      platforms: ['darwin', 'windows', 'linux'],
+    },
   ],
   '0.22.0': [
     {

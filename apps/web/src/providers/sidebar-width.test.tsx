@@ -69,6 +69,7 @@ describe('SidebarWidthEffect', () => {
   })
 
   it('removes the overrides on unmount so the token defaults apply', async () => {
+    await page.viewport(1600, 600)
     const view = await render()
     expect(rootVariable('--sidebar-width')).toBe('260px')
 
